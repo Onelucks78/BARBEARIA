@@ -135,7 +135,7 @@ export default function AgendaSemanal({
           className="min-w-0 flex-1 md:flex-none truncate px-3 py-2 border border-border rounded-sm text-[11px] sm:text-xs font-bold text-primary text-center tabular-nums hover:bg-accent transition cursor-pointer"
         >
           {ehHojeSelecionado && <span className="font-black">Hoje · </span>}
-          <span className="text-primary">{rotuloDia}</span>
+          <span className="text-muted-foreground">{rotuloDia}</span>
         </button>
         <button
           type="button"
