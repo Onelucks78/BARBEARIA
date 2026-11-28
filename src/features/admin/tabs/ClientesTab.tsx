@@ -213,8 +213,8 @@ export default function ClientesTab({
                       className="p-4 bg-card border border-border rounded-sm hover:border-primary transition-all flex flex-col justify-between space-y-3 cursor-pointer group"
                     >
                       <div className="space-y-3">
-                        <div className="flex justify-between items-start">
-                          <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap justify-between items-start gap-x-3 gap-y-1.5">
+                          <div className="flex min-w-0 items-center gap-3">
                             {/* Profile Image Circular Avatar */}
                             <div className="w-10 h-10 rounded-full bg-background border border-border group-hover:border-primary overflow-hidden shrink-0 flex items-center justify-center transition">
                               {c.foto_url ? (
@@ -225,9 +225,9 @@ export default function ClientesTab({
                                 </span>
                               )}
                             </div>
-                            <div>
-                              <h5 className="font-sans font-bold text-foreground text-sm group-hover:text-primary transition flex items-center gap-1.5">
-                                {c.nome}
+                            <div className="min-w-0">
+                              <h5 className="font-sans font-bold text-foreground text-sm group-hover:text-primary transition flex flex-wrap items-center gap-1.5 break-words">
+                                <span className="min-w-0 break-words">{c.nome}</span>
                                 {vipEntry && (
                                   <Badge
                                     className={`text-xs uppercase tracking-wider font-bold ${
@@ -248,12 +248,12 @@ export default function ClientesTab({
                                   </Badge>
                                 )}
                               </h5>
-                              <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                              <p className="text-xs text-muted-foreground uppercase tracking-wider break-words">
                                 {emailEDeTelefone(c.email) ? c.telefone : (c.email || 'Sem e-mail')}
                               </p>
                             </div>
                           </div>
-                          <span className="text-xs bg-background text-primary border border-border px-2 py-0.5 rounded-sm uppercase tracking-[0.05em]">
+                          <span className="shrink-0 whitespace-nowrap text-xs bg-background text-primary border border-border px-2 py-0.5 rounded-sm uppercase tracking-[0.05em]">
                             Cadastro: {c.created_at ? new Date(c.created_at).toLocaleDateString('pt-BR') : new Date().toLocaleDateString('pt-BR')}
                           </span>
                         </div>
@@ -274,9 +274,9 @@ export default function ClientesTab({
                           {/* E-mail sintético (login por telefone) não é mostrado:
                               é identificador interno, não um contato do cliente. */}
                           {c.email && !emailEDeTelefone(c.email) && (
-                            <p className="flex items-center gap-1.5">
+                            <p className="flex items-center gap-1.5 min-w-0">
                               <span className="text-muted-foreground">E-mail:</span>
-                              <span className="text-muted-foreground">{c.email}</span>
+                              <span className="text-muted-foreground min-w-0 break-words">{c.email}</span>
                             </p>
                           )}
                           {emailEDeTelefone(c.email) && (
@@ -288,7 +288,7 @@ export default function ClientesTab({
                         </div>
 
                         {c.observacoes && (
-                          <div className="text-xs text-muted-foreground bg-muted border border-border p-2.5 rounded-sm whitespace-pre-line leading-relaxed">
+                          <div className="text-xs text-muted-foreground bg-muted border border-border p-2.5 rounded-sm whitespace-pre-line break-words leading-relaxed">
                             "{c.observacoes}"
                           </div>
                         )}

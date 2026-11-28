@@ -40,7 +40,10 @@ A aba inicial é `agenda`.
 - `components/` — modais, tabelas e filtros usados por mais de uma aba ou pelo
   shell: `FinanceLaunchModal`, `EditFinanceModal`, `CategoriesModal`,
   `PlanModal`, `MobileNavDrawer`, `DashboardChart`, `DashboardHistoryTable`,
-  `AgendaSemanal`, `AgendaDetalheModal`, `ManualBookingModal`, `FiltroBarbeiro`.
+  `AgendaSemanal`, `AgendaDetalheModal`, `ManualBookingModal`, `FiltroBarbeiro`,
+  `FiltroFinanceiro`. O `FiltroFinanceiro` é o painel de data/categoria do Fluxo
+  de Caixa: fica fechado por padrão, mostra o resumo do que está aplicado no
+  botão e escreve nos mesmos states de `useFinanceiroData`.
 - `plans.ts` / `format.ts` / `adminTypes.ts` — planos e assinaturas, formatação
   (BRL, dia da semana, WhatsApp) e tipos locais do painel.
 

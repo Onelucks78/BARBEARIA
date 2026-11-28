@@ -63,6 +63,12 @@ export default function AgendaTab({
                 onChange={setFiltroProfissional}
               />
 
+              {/*
+                O sangramento de -mx-6 cancela exatamente o p-6 do <main> no mobile,
+                então a grade ocupa a largura da tela sem rolagem horizontal. O recuo
+                simétrico de 8px fica dentro de AgendaSemanal (px-2), o que evita que
+                os cards de dia encostem nas bordas. Em md o main já usa p-8.
+              */}
               <div className="-mx-6 md:mx-0">
                 <AgendaSemanal
                   agendamentos={filtroProfissional ? agendamentos.filter(a => a.profissional_id === filtroProfissional) : agendamentos}

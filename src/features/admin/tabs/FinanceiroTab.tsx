@@ -2,6 +2,7 @@ import React from 'react';
 import { Plus, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button.tsx';
 import FiltroBarbeiro from '../components/FiltroBarbeiro.tsx';
+import FiltroFinanceiro from '../components/FiltroFinanceiro.tsx';
 import { formatBRL } from '../format.ts';
 import type { CategoriaFinanceira, LancamentoFinanceiro, Profissional } from '../../../types.ts';
 import type { FinanceiroFormState } from '../hooks/useFinanceiroData.ts';
@@ -27,11 +28,8 @@ export default function FinanceiroTab({
     setShowFinanceForm,
     setIsCategoryModalOpen,
     filterCategory,
-    setFilterCategory,
     filterFinanceStartDate,
-    setFilterFinanceStartDate,
     filterFinanceEndDate,
-    setFilterFinanceEndDate,
     financeCurrentPage,
     setFinanceCurrentPage,
     logsPerPage
@@ -43,7 +41,7 @@ export default function FinanceiroTab({
                 <div>
                   <h2 className="font-normal text-2xl text-foreground tracking-tight">Fluxo de Caixa</h2>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setIsCategoryModalOpen(true)}
@@ -81,58 +79,11 @@ export default function FinanceiroTab({
               {/* Logs history complete */}
               <div className="space-y-4">
 
-                {/* Search Filters Row */}
-                <div className="bg-background border border-border p-4 rounded-sm grid grid-cols-1 sm:grid-cols-3 gap-4 items-end text-xs text-muted-foreground shadow-inner">
-                  <div className="space-y-1">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold block">De (Data Inicial):</span>
-                    <input
-                      type="date"
-                      value={filterFinanceStartDate}
-                      onChange={(e) => { setFilterFinanceStartDate(e.target.value); setFinanceCurrentPage(1); }}
-                      className="w-full bg-background border border-border text-foreground px-3 py-1.5 rounded-sm focus:border-primary focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold block">Até (Data Final):</span>
-                    <input
-                      type="date"
-                      value={filterFinanceEndDate}
-                      onChange={(e) => { setFilterFinanceEndDate(e.target.value); setFinanceCurrentPage(1); }}
-                      className="w-full bg-background border border-border text-foreground px-3 py-1.5 rounded-sm focus:border-primary focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold block">Filtro de Categoria:</span>
-                    <select
-                      value={filterCategory}
-                      onChange={(e) => { setFilterCategory(e.target.value); setFinanceCurrentPage(1); }}
-                      className="w-full bg-background border border-border text-foreground px-3 py-1.5 rounded-sm focus:border-primary focus:outline-none"
-                    >
-                      <option value="all">Todas as Categorias</option>
-                      {Array.from(new Set(categoriasFinanceiras.map(c => c.nome))).map(catName => (
-                        <option key={catName} value={catName}>{catName}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {(filterFinanceStartDate || filterFinanceEndDate || filterCategory !== 'all') && (
-                    <div className="sm:col-span-3 flex justify-end">
-                      <button
-                        onClick={() => {
-                          setFilterFinanceStartDate('');
-                          setFilterFinanceEndDate('');
-                          setFilterCategory('all');
-                          setFinanceCurrentPage(1);
-                        }}
-                        className="text-xs text-red-600 dark:text-red-400 hover:dark:text-red-300 font-bold uppercase tracking-wider cursor-pointer transition"
-                      >
-                        Limpar Filtros de Pesquisa
-                      </button>
-                    </div>
-                  )}
-                </div>
+                {/* Filtros de data/categoria: fechados por padrão, com resumo do que está aplicado */}
+                <FiltroFinanceiro
+                  categoriasFinanceiras={categoriasFinanceiras}
+                  financeiroForm={financeiroForm}
+                />
  
                 <div className="overflow-x-auto rounded-sm border border-border bg-card">
                   <table className="w-full text-left text-xs border-collapse">

@@ -216,7 +216,7 @@ export default function AdminLayout({ session, onLogout }: AdminLayoutProps) {
   }, [successMsg, errorMsg]);
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-background text-foreground flex flex-col lg:flex-row font-sans">
+    <div className="h-dvh w-full overflow-hidden bg-background text-foreground flex flex-col lg:flex-row font-sans">
       {/* Persistent Toast alerts */}
       {(successMsg || errorMsg) && (
         <div className="fixed top-6 right-6 z-50 max-w-sm space-y-2 animate-fade-in">

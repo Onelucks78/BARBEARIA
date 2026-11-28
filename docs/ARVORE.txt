@@ -138,6 +138,7 @@ Detalhesbarbearia/
 │   │   │   │   ├── DashboardHistoryTable.tsx
 │   │   │   │   ├── EditFinanceModal.tsx
 │   │   │   │   ├── FiltroBarbeiro.tsx
+│   │   │   │   ├── FiltroFinanceiro.tsx
 │   │   │   │   ├── FinanceLaunchModal.tsx
 │   │   │   │   ├── ManualBookingModal.tsx
 │   │   │   │   ├── MobileNavDrawer.tsx

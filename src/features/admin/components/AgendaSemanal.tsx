@@ -75,6 +75,14 @@ export default function AgendaSemanal({
   const ativos = profissionais.filter(p => p.ativo !== false);
   const colunas = ativos.length > 0 ? ativos : [];
 
+  /*
+    Um único template para o cabeçalho e o corpo da grade. A largura da coluna de
+    horários vem de `--col-hora`, definida só no wrapper da grade: 44px no mobile
+    (devolve espaço às colunas de agendamento) e 80px a partir de md. O fallback
+    de 80px evita quebra caso a variável não chegue.
+  */
+  const templateColunas = `var(--col-hora, 80px) repeat(${colunas.length}, 1fr)`;
+
   const dias = useMemo(() => {
     return Array.from({ length: 7 }, (_, i) => addDays(semanaInicio, i));
   }, [semanaInicio]);
@@ -82,15 +90,10 @@ export default function AgendaSemanal({
   const diaAtual: Date = dias[diaSelecionado];
   const dataAtual = getLocalDateString(diaAtual);
 
-  // Estado da navegação: é hoje? a semana exibida é a semana corrente?
+  // Estado da navegação: o dia aberto é hoje?
   const ehHojeSelecionado = dataAtual === getLocalDateString(hoje);
-  const domingoDaSemanaDeHoje = (() => {
-    const d = new Date(hoje);
-    d.setDate(d.getDate() - d.getDay());
-    d.setHours(0, 0, 0, 0);
-    return getLocalDateString(d);
-  })();
-  const semanaAtualSelecionada = getLocalDateString(semanaInicio) === domingoDaSemanaDeHoje;
+  // Rótulo do dia aberto, usado no card entre as setas
+  const rotuloDia = `${DIAS_PT[diaAtual.getDay()]}, ${String(diaAtual.getDate()).padStart(2, '0')}/${String(diaAtual.getMonth() + 1).padStart(2, '0')}`;
 
   // Horários (a cada 15 min) — o dia escolhido determina quais blocos aparecem
   const slots = useMemo(() => {
@@ -103,53 +106,46 @@ export default function AgendaSemanal({
     onSlotClick(dataAtual, fmtHora(min));
   };
 
+  // Atalho de volta para hoje: o card de estado entre as setas também executa esta ação.
+  const irParaHoje = () => {
+    const d = new Date();
+    d.setDate(d.getDate() - d.getDay());
+    d.setHours(0, 0, 0, 0);
+    setSemanaInicio(d);
+    setDiaSelecionado(new Date().getDay());
+  };
+
   return (
-    <div className="space-y-4">
-      {/* Navegação da semana */}
+    <div className="space-y-4 px-2 md:px-0">
+      {/* Navegação da semana: as setas cercam o card que mostra o dia aberto */}
       <div className="flex items-center justify-center gap-2">
         <button
           type="button"
           onClick={() => setSemanaInicio(d => addDays(d, -7))}
-          className="p-2 border border-border rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent transition cursor-pointer"
+          className="shrink-0 p-2 border border-border rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent transition cursor-pointer"
           aria-label="Semana anterior"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
         <button
           type="button"
-          onClick={() => {
-            const d = new Date();
-            d.setDate(d.getDate() - d.getDay());
-            d.setHours(0, 0, 0, 0);
-            setSemanaInicio(d);
-            setDiaSelecionado(new Date().getDay());
-          }}
-          className="px-3 py-2 border border-border rounded-sm text-xs font-bold text-primary hover:bg-accent transition cursor-pointer"
+          onClick={irParaHoje}
+          title="Voltar para hoje"
+          aria-label={`${rotuloDia}, voltar para hoje`}
+          className="min-w-0 flex-1 md:flex-none truncate px-3 py-2 border border-border rounded-sm text-[11px] sm:text-xs font-bold text-primary text-center tabular-nums hover:bg-accent transition cursor-pointer"
         >
-          Hoje
+          {ehHojeSelecionado && 'Hoje · '}
+          {rotuloDia}
         </button>
         <button
           type="button"
           onClick={() => setSemanaInicio(d => addDays(d, 7))}
-          className="p-2 border border-border rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent transition cursor-pointer"
+          className="shrink-0 p-2 border border-border rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent transition cursor-pointer"
           aria-label="Próxima semana"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
-
-      {/*
-        Rótulo de estado: o botão acima diz "Hoje" porque é o atalho de volta,
-        mas ele não descreve a seleção. Sem esta linha, navegar para outra
-        semana/dia deixava a tela sem nenhuma indicação de qual dia está aberto.
-      */}
-      <p className="text-center text-[11px] uppercase tracking-wider font-bold text-muted-foreground">
-        {ehHojeSelecionado && <span className="text-primary">Hoje · </span>}
-        {DIAS_PT[diaAtual.getDay()]}, {String(diaAtual.getDate()).padStart(2, '0')}/{String(diaAtual.getMonth() + 1).padStart(2, '0')}
-        {!semanaAtualSelecionada && (
-          <span className="text-muted-foreground/70"> · semana de {String(dias[0].getDate()).padStart(2, '0')} a {String(dias[6].getDate()).padStart(2, '0')}/{String(dias[6].getMonth() + 1).padStart(2, '0')}</span>
-        )}
-      </p>
 
       {/* Seletor dos 7 dias da semana */}
       <div className="grid grid-cols-7 gap-1.5">
@@ -185,9 +181,9 @@ export default function AgendaSemanal({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <div className="w-full">
+          <div className="w-full [--col-hora:44px] md:[--col-hora:80px]">
             {/* Cabeçalho: nomes dos barbeiros acima de cada coluna */}
-            <div className="grid" style={{ gridTemplateColumns: `80px repeat(${colunas.length}, 1fr)` }}>
+            <div className="grid" style={{ gridTemplateColumns: templateColunas }}>
               <div className="border-b border-r border-border bg-card" />
               {colunas.map(p => (
                 <div key={p.id} className="border-b border-r border-border bg-card px-2 py-2 text-center">
@@ -198,7 +194,7 @@ export default function AgendaSemanal({
 
             {/* Corpo da grade: horários à esquerda, colunas de barbeiro com slots e blocos */}
             {slots.map(min => (
-              <div key={min} className="grid" style={{ gridTemplateColumns: `80px repeat(${colunas.length}, 1fr)` }}>
+              <div key={min} className="grid" style={{ gridTemplateColumns: templateColunas }}>
                 <div className="border-b border-r border-border text-right pr-2 py-1">
                   <span className="text-[10px] text-muted-foreground font-semibold">{fmtHora(min)}</span>
                 </div>
