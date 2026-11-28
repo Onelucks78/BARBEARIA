@@ -60,7 +60,9 @@ Todos vêm de `package.json`. Não invente comando nem altere o significado dele
   cobre: responsabilidade, entradas/arquivos, fluxo, contratos, dependências
   compartilhadas, consumidores, verificação e limites.
 - O índice aponta para o dono; não duplica regra de negócio.
-- Não há árvore de arquivos gerada. Os caminhos vivem nos índices e READMEs.
+- Não edite `docs/ARVORE.txt` à mão: é gerada por `npm run tree` (mesmo comando
+  que `node scripts/gerar-arvore.mjs`). Regenerar após criar, remover ou mover
+  caminho. `npm run tree:check` não grava e serve para conferir.
 
 ## 3. Arquitetura modular e fronteiras
 
@@ -192,6 +194,7 @@ Antes de dizer que terminou, rode e cole a saída real:
 npx tsc --noEmit
 npm test
 npm run build
+npm run tree:check
 ```
 
 Confira também `git status --short` e `git diff --check`. O build compila; ele não

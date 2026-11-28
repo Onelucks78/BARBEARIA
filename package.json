@@ -12,7 +12,9 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "db:push": "tsx scripts/run-migrations.ts",
-    "db:verify": "tsx scripts/verify-schema.ts"
+    "db:verify": "tsx scripts/verify-schema.ts",
+    "tree": "node scripts/gerar-arvore.mjs",
+    "tree:check": "node scripts/gerar-arvore.mjs --check"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

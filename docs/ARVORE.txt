@@ -1,0 +1,292 @@
+Detalhesbarbearia/
+├── api/
+│   └── index.ts
+├── assets/
+│   ├── .aistudio/
+│   │   └── .gitignore
+│   └── emerson.jpg
+├── docs/
+│   ├── modules/
+│   │   └── INDEX.md
+│   ├── ARVORE.txt
+│   └── INDEX.md
+├── public/
+│   ├── apple-touch-icon.png
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon-maskable-512.png
+│   ├── image.png_202608021840.jpeg
+│   ├── image.png_202608021854.jpeg
+│   ├── logo-dark.png
+│   ├── logo-light.png
+│   ├── logo.jpg
+│   └── manifest.webmanifest
+├── scripts/
+│   ├── audit.ts
+│   ├── cleanup.ts
+│   ├── create-admin.ts
+│   ├── create-storage-bucket.ts
+│   ├── e2e-profissionais.ts
+│   ├── e2e-test.ts
+│   ├── gerar-arvore.mjs
+│   ├── inspect-schema.ts
+│   ├── promote-admin.ts
+│   ├── run-migrations.ts
+│   ├── setup-stripe-live.ts
+│   ├── setup-stripe-portal.ts
+│   ├── test-admin-profissionais.ts
+│   ├── test-exclude.ts
+│   ├── test-foto-profissional.ts
+│   ├── test-slots.ts
+│   ├── verify-profissionais.ts
+│   └── verify-schema.ts
+├── server/
+│   ├── data/
+│   │   ├── seed/
+│   │   │   ├── catalogo.ts
+│   │   │   ├── index.ts
+│   │   │   └── operacao.ts
+│   │   ├── client.ts
+│   │   ├── json-store.ts
+│   │   └── time.ts
+│   ├── modules/
+│   │   ├── billing/
+│   │   │   ├── index.ts
+│   │   │   ├── routes.ts
+│   │   │   ├── subscription-state.ts
+│   │   │   └── webhook-routes.ts
+│   │   ├── bookings/
+│   │   │   ├── admin-routes.ts
+│   │   │   ├── index.ts
+│   │   │   └── routes.ts
+│   │   ├── catalog/
+│   │   │   ├── admin-routes.ts
+│   │   │   ├── index.ts
+│   │   │   └── routes.ts
+│   │   ├── clients/
+│   │   │   ├── admin-routes.ts
+│   │   │   ├── index.ts
+│   │   │   └── routes.ts
+│   │   ├── dashboard/
+│   │   │   └── index.ts
+│   │   ├── finance/
+│   │   │   ├── categorias-routes.ts
+│   │   │   ├── index.ts
+│   │   │   └── routes.ts
+│   │   ├── schedule/
+│   │   │   └── index.ts
+│   │   └── staff/
+│   │       └── index.ts
+│   ├── repositories/
+│   │   ├── bookings.ts
+│   │   ├── catalog.ts
+│   │   ├── clients.admin.test.ts
+│   │   ├── clients.observacoes.test.ts
+│   │   ├── clients.tenant.test.ts
+│   │   ├── clients.ts
+│   │   ├── finance.balanco.test.ts
+│   │   ├── finance.periodo.test.ts
+│   │   ├── finance.ts
+│   │   ├── README.md
+│   │   ├── schedule.ts
+│   │   └── staff.ts
+│   ├── services/
+│   │   ├── plans.ts
+│   │   └── slots.ts
+│   ├── shared/
+│   │   ├── auth.ts
+│   │   ├── cliente-auth.ts
+│   │   ├── schemas.ts
+│   │   ├── stripe-client.ts
+│   │   ├── supabase.ts
+│   │   ├── tenant.ts
+│   │   └── validation.ts
+│   ├── app.ts
+│   ├── database.ts
+│   ├── frontend.ts
+│   ├── README.md
+│   ├── storage.ts
+│   └── supabase.ts
+├── src/
+│   ├── components/
+│   │   ├── ui/
+│   │   │   ├── badge.tsx
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   ├── select.tsx
+│   │   │   └── textarea.tsx
+│   │   ├── AdminLayout.tsx
+│   │   ├── AuthModal.tsx
+│   │   ├── BookingWizard.tsx
+│   │   ├── ClientAuthModal.tsx
+│   │   ├── Layout.tsx
+│   │   ├── Logo.tsx
+│   │   ├── ThemeToggle.tsx
+│   │   ├── UserLayout.tsx
+│   │   ├── VisitorLayout.tsx
+│   │   └── WhatsAppFloatButton.tsx
+│   ├── features/
+│   │   ├── admin/
+│   │   │   ├── components/
+│   │   │   │   ├── AgendaDetalheModal.tsx
+│   │   │   │   ├── AgendaSemanal.tsx
+│   │   │   │   ├── CategoriesModal.tsx
+│   │   │   │   ├── DashboardChart.tsx
+│   │   │   │   ├── DashboardHistoryTable.tsx
+│   │   │   │   ├── EditFinanceModal.tsx
+│   │   │   │   ├── FiltroBarbeiro.tsx
+│   │   │   │   ├── FinanceLaunchModal.tsx
+│   │   │   │   ├── ManualBookingModal.tsx
+│   │   │   │   ├── MobileNavDrawer.tsx
+│   │   │   │   └── PlanModal.tsx
+│   │   │   ├── hooks/
+│   │   │   │   ├── useAgendaData.ts
+│   │   │   │   ├── useCatalogData.ts
+│   │   │   │   ├── useClientesData.ts
+│   │   │   │   ├── useConfiguracoesData.ts
+│   │   │   │   ├── useDashboardData.ts
+│   │   │   │   └── useFinanceiroData.ts
+│   │   │   ├── tabs/
+│   │   │   │   ├── AgendaTab.tsx
+│   │   │   │   ├── ClientesTab.tsx
+│   │   │   │   ├── ConfiguracoesTab.tsx
+│   │   │   │   ├── DashboardTab.tsx
+│   │   │   │   ├── EquipeTab.tsx
+│   │   │   │   ├── FinanceiroTab.tsx
+│   │   │   │   ├── PlanosTab.tsx
+│   │   │   │   ├── ProdutosTab.tsx
+│   │   │   │   └── ServicosTab.tsx
+│   │   │   ├── AdminLayout.tsx
+│   │   │   ├── adminTypes.ts
+│   │   │   ├── api.ts
+│   │   │   ├── format.ts
+│   │   │   ├── plans.ts
+│   │   │   └── README.md
+│   │   ├── auth/
+│   │   │   ├── AuthModal.tsx
+│   │   │   ├── ClientAuthModal.tsx
+│   │   │   ├── formatarTelefone.ts
+│   │   │   └── README.md
+│   │   ├── booking/
+│   │   │   ├── components/
+│   │   │   │   ├── GoogleLoginPopup.tsx
+│   │   │   │   ├── WizardFooter.tsx
+│   │   │   │   └── WizardHeader.tsx
+│   │   │   ├── hooks/
+│   │   │   │   ├── useAvailableSlots.ts
+│   │   │   │   ├── useBookingDraft.ts
+│   │   │   │   ├── useCalendar.ts
+│   │   │   │   ├── useProfissionais.ts
+│   │   │   │   └── useWizardChrome.ts
+│   │   │   ├── lib/
+│   │   │   │   ├── format.ts
+│   │   │   │   ├── planPricing.ts
+│   │   │   │   └── printVoucher.ts
+│   │   │   ├── steps/
+│   │   │   │   ├── StepConfirmacao.tsx
+│   │   │   │   ├── StepDataHora.tsx
+│   │   │   │   ├── StepHorario.tsx
+│   │   │   │   ├── StepProfissional.tsx
+│   │   │   │   ├── StepServico.tsx
+│   │   │   │   └── StepSucesso.tsx
+│   │   │   ├── BookingWizard.tsx
+│   │   │   └── README.md
+│   │   ├── client/
+│   │   │   ├── components/
+│   │   │   │   ├── BillingAlerts.tsx
+│   │   │   │   ├── ClientHeader.tsx
+│   │   │   │   ├── ClientSidebar.tsx
+│   │   │   │   └── MobileNavDrawer.tsx
+│   │   │   ├── hooks/
+│   │   │   │   ├── useClientBookings.ts
+│   │   │   │   ├── useClientProfileForm.ts
+│   │   │   │   └── useClientSubscription.ts
+│   │   │   ├── lib/
+│   │   │   │   ├── agora.ts
+│   │   │   │   └── planos.ts
+│   │   │   ├── tabs/
+│   │   │   │   ├── AgendamentosTab.tsx
+│   │   │   │   ├── AgendarTab.tsx
+│   │   │   │   ├── PainelTab.tsx
+│   │   │   │   ├── PerfilTab.tsx
+│   │   │   │   └── PlanoTab.tsx
+│   │   │   ├── README.md
+│   │   │   └── UserLayout.tsx
+│   │   └── visitor/
+│   │       ├── components/
+│   │       │   ├── BookingPopupModal.tsx
+│   │       │   ├── BookingsModal.tsx
+│   │       │   ├── MobileNavDrawer.tsx
+│   │       │   ├── ProfilePopover.tsx
+│   │       │   ├── RegistrationModal.tsx
+│   │       │   └── VisitorHeader.tsx
+│   │       ├── hooks/
+│   │       │   └── useVisitorProfile.ts
+│   │       ├── sections/
+│   │       │   ├── ComoFuncionaSection.tsx
+│   │       │   ├── DepoimentosSection.tsx
+│   │       │   ├── ExpedienteSection.tsx
+│   │       │   ├── FinalCtaSection.tsx
+│   │       │   ├── Footer.tsx
+│   │       │   ├── HeroSection.tsx
+│   │       │   ├── LocalizacaoSection.tsx
+│   │       │   ├── PlanosSection.tsx
+│   │       │   ├── ProdutosSection.tsx
+│   │       │   └── ServicosSection.tsx
+│   │       ├── format.ts
+│   │       ├── README.md
+│   │       └── VisitorLayout.tsx
+│   ├── lib/
+│   │   ├── data-local.ts
+│   │   ├── imagem.ts
+│   │   ├── supabase.ts
+│   │   ├── telefone.test.ts
+│   │   ├── telefone.ts
+│   │   ├── useAdminSession.ts
+│   │   ├── useTheme.ts
+│   │   └── utils.ts
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   └── types.ts
+├── supabase/
+│   └── migrations/
+│       ├── 001_init.sql
+│       ├── 002_triggers.sql
+│       ├── 003_rls.sql
+│       ├── 004_seed.sql
+│       ├── 005_update_servicos_detalhe.sql
+│       ├── 006_slots.sql
+│       ├── 007_slots_combo.sql
+│       ├── 008_drop_old_slots_fn.sql
+│       ├── 010_profissionais.sql
+│       ├── 011_slots_profissional.sql
+│       ├── 012_slots_flex_end.sql
+│       ├── 013_remove_auto_finance.sql
+│       ├── 014_stripe_webhook_events.sql
+│       ├── 015_harden_anon_rls.sql
+│       ├── 015_seo_catalog.sql
+│       ├── 016_seo_catalog_fix.sql
+│       ├── 017_servicos_duracao.sql
+│       ├── 018_slots_15min.sql
+│       ├── 019_fix_slots_overlap.sql
+│       ├── 020_agendamentos_servico_id_text.sql
+│       ├── 021_slots_fim_expediente_e_almoco.sql
+│       ├── 022_indices_tenancy_e_idempotencia.sql
+│       └── 023_fecha_escrita_direta_pela_anon_key.sql
+├── .env.example
+├── .gitignore
+├── AGENTS.md
+├── components.json
+├── db.json
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+├── server.ts
+├── tsconfig.json
+├── vercel.json
+└── vite.config.ts

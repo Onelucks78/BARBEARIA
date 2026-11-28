@@ -32,7 +32,6 @@ substituídas no lugar. O código confirma o comportamento descrito.
 O índice cobre as funcionalidades ativas e aponta para quem é dono de cada
 regra. Não é uma lista de arquivos nem substitui o README do domínio.
 
-Não há árvore de arquivos gerada. Os caminhos reais vivem no
-[mapa de funcionalidades](modules/INDEX.md), nos READMEs acima e no próprio
-repositório. Para infraestrutura e operação, a fonte é o
-[README do projeto](../README.md).
+A árvore de caminhos é gerada em [ARVORE.txt](ARVORE.txt) por `npm run tree`
+(nunca editar à mão); `npm run tree:check` confere se está atualizada. Para
+infraestrutura e operação, a fonte é o [README do projeto](../README.md).
