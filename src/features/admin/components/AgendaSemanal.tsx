@@ -134,8 +134,8 @@ export default function AgendaSemanal({
           aria-label={`${rotuloDia}, voltar para hoje`}
           className="min-w-0 flex-1 md:flex-none truncate px-3 py-2 border border-border rounded-sm text-[11px] sm:text-xs font-bold text-primary text-center tabular-nums hover:bg-accent transition cursor-pointer"
         >
-          {ehHojeSelecionado && 'Hoje · '}
-          {rotuloDia}
+          {ehHojeSelecionado && <span className="font-black">Hoje · </span>}
+          <span className="text-primary">{rotuloDia}</span>
         </button>
         <button
           type="button"
@@ -182,11 +182,11 @@ export default function AgendaSemanal({
       ) : (
         <div className="overflow-x-auto">
           {/*
-            No mobile a grade vai até a borda direita da tela: o recuo de 8px fica
-            só à esquerda (alinhado à coluna de horários) e some em md, onde a
-            tela já tem o p-8 do <main>.
+            A grade vai de ponta a ponta no mobile: sem recuo à esquerda, para as
+            linhas horizontais e o bloco colorido encostarem na borda da tela. Em
+            md o <main> já aplica o p-8.
           */}
-          <div className="w-full pl-2 md:pl-0 [--col-hora:44px] md:[--col-hora:80px]">
+          <div className="w-full [--col-hora:44px] md:[--col-hora:80px]">
             {/* Cabeçalho: nomes dos barbeiros acima de cada coluna */}
             <div className="grid" style={{ gridTemplateColumns: templateColunas }}>
               <div className="border-b border-r border-border bg-card" />
