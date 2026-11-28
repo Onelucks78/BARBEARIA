@@ -21,6 +21,7 @@ substituídas no lugar. O código confirma o comportamento descrito.
 |---|---|
 | Backend: HTTP, auth, dinheiro, reserva | [server/README.md](../server/README.md) |
 | Acesso a dados: Supabase e `db.json` | [server/repositories/README.md](../server/repositories/README.md) |
+| Schema do banco e migrations | [supabase/README.md](../supabase/README.md) |
 | UI do painel da barbearia | [src/features/admin/README.md](../src/features/admin/README.md) |
 | UI da landing pública | [src/features/visitor/README.md](../src/features/visitor/README.md) |
 | UI do wizard de reserva | [src/features/booking/README.md](../src/features/booking/README.md) |

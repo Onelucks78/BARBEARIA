@@ -253,30 +253,31 @@ Detalhesbarbearia/
 │   ├── main.tsx
 │   └── types.ts
 ├── supabase/
-│   └── migrations/
-│       ├── 001_init.sql
-│       ├── 002_triggers.sql
-│       ├── 003_rls.sql
-│       ├── 004_seed.sql
-│       ├── 005_update_servicos_detalhe.sql
-│       ├── 006_slots.sql
-│       ├── 007_slots_combo.sql
-│       ├── 008_drop_old_slots_fn.sql
-│       ├── 010_profissionais.sql
-│       ├── 011_slots_profissional.sql
-│       ├── 012_slots_flex_end.sql
-│       ├── 013_remove_auto_finance.sql
-│       ├── 014_stripe_webhook_events.sql
-│       ├── 015_harden_anon_rls.sql
-│       ├── 015_seo_catalog.sql
-│       ├── 016_seo_catalog_fix.sql
-│       ├── 017_servicos_duracao.sql
-│       ├── 018_slots_15min.sql
-│       ├── 019_fix_slots_overlap.sql
-│       ├── 020_agendamentos_servico_id_text.sql
-│       ├── 021_slots_fim_expediente_e_almoco.sql
-│       ├── 022_indices_tenancy_e_idempotencia.sql
-│       └── 023_fecha_escrita_direta_pela_anon_key.sql
+│   ├── migrations/
+│   │   ├── 001_init.sql
+│   │   ├── 002_triggers.sql
+│   │   ├── 003_rls.sql
+│   │   ├── 004_seed.sql
+│   │   ├── 005_update_servicos_detalhe.sql
+│   │   ├── 006_slots.sql
+│   │   ├── 007_slots_combo.sql
+│   │   ├── 008_drop_old_slots_fn.sql
+│   │   ├── 010_profissionais.sql
+│   │   ├── 011_slots_profissional.sql
+│   │   ├── 012_slots_flex_end.sql
+│   │   ├── 013_remove_auto_finance.sql
+│   │   ├── 014_stripe_webhook_events.sql
+│   │   ├── 015_harden_anon_rls.sql
+│   │   ├── 015_seo_catalog.sql
+│   │   ├── 016_seo_catalog_fix.sql
+│   │   ├── 017_servicos_duracao.sql
+│   │   ├── 018_slots_15min.sql
+│   │   ├── 019_fix_slots_overlap.sql
+│   │   ├── 020_agendamentos_servico_id_text.sql
+│   │   ├── 021_slots_fim_expediente_e_almoco.sql
+│   │   ├── 022_indices_tenancy_e_idempotencia.sql
+│   │   └── 023_fecha_escrita_direta_pela_anon_key.sql
+│   └── README.md
 ├── .env.example
 ├── .gitignore
 ├── AGENTS.md
