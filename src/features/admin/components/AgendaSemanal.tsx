@@ -23,6 +23,7 @@ function addDays(d: Date, dias: number): Date {
 }
 
 const DIAS_PT_SHORT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const DIAS_PT = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 // Cores que alternam a cada agendamento (para diferenciar quando um termina e outro começa)
 const CORES_BLOCO = [
@@ -81,6 +82,16 @@ export default function AgendaSemanal({
   const diaAtual: Date = dias[diaSelecionado];
   const dataAtual = getLocalDateString(diaAtual);
 
+  // Estado da navegação: é hoje? a semana exibida é a semana corrente?
+  const ehHojeSelecionado = dataAtual === getLocalDateString(hoje);
+  const domingoDaSemanaDeHoje = (() => {
+    const d = new Date(hoje);
+    d.setDate(d.getDate() - d.getDay());
+    d.setHours(0, 0, 0, 0);
+    return getLocalDateString(d);
+  })();
+  const semanaAtualSelecionada = getLocalDateString(semanaInicio) === domingoDaSemanaDeHoje;
+
   // Horários (a cada 15 min) — o dia escolhido determina quais blocos aparecem
   const slots = useMemo(() => {
     const out: number[] = [];
@@ -126,6 +137,19 @@ export default function AgendaSemanal({
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
+
+      {/*
+        Rótulo de estado: o botão acima diz "Hoje" porque é o atalho de volta,
+        mas ele não descreve a seleção. Sem esta linha, navegar para outra
+        semana/dia deixava a tela sem nenhuma indicação de qual dia está aberto.
+      */}
+      <p className="text-center text-[11px] uppercase tracking-wider font-bold text-muted-foreground">
+        {ehHojeSelecionado && <span className="text-primary">Hoje · </span>}
+        {DIAS_PT[diaAtual.getDay()]}, {String(diaAtual.getDate()).padStart(2, '0')}/{String(diaAtual.getMonth() + 1).padStart(2, '0')}
+        {!semanaAtualSelecionada && (
+          <span className="text-muted-foreground/70"> · semana de {String(dias[0].getDate()).padStart(2, '0')} a {String(dias[6].getDate()).padStart(2, '0')}/{String(dias[6].getMonth() + 1).padStart(2, '0')}</span>
+        )}
+      </p>
 
       {/* Seletor dos 7 dias da semana */}
       <div className="grid grid-cols-7 gap-1.5">
