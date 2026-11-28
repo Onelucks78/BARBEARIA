@@ -116,9 +116,9 @@ export default function AgendaSemanal({
   };
 
   return (
-    <div className="space-y-4 px-2 md:px-0">
+    <div className="space-y-4">
       {/* Navegação da semana: as setas cercam o card que mostra o dia aberto */}
-      <div className="flex items-center justify-center gap-2">
+      <div className="flex items-center justify-center gap-2 px-2 md:px-0">
         <button
           type="button"
           onClick={() => setSemanaInicio(d => addDays(d, -7))}
@@ -148,7 +148,7 @@ export default function AgendaSemanal({
       </div>
 
       {/* Seletor dos 7 dias da semana */}
-      <div className="grid grid-cols-7 gap-1.5">
+      <div className="grid grid-cols-7 gap-1.5 px-2 md:px-0">
         {dias.map((dia, i) => {
           const isHoje = getLocalDateString(dia) === getLocalDateString(hoje);
           const isSelecionado = i === diaSelecionado;
@@ -173,7 +173,7 @@ export default function AgendaSemanal({
       </div>
 
       {colunas.length === 0 ? (
-        <div className="py-16 text-center bg-card border border-dashed border-border rounded-sm">
+        <div className="py-16 text-center bg-card border border-dashed border-border rounded-sm mx-2 md:mx-0">
           <CalendarIcon className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
           <p className="text-xs text-muted-foreground uppercase tracking-wider">
             Cadastre um barbeiro em Equipe para visualizar a grade.
@@ -181,12 +181,20 @@ export default function AgendaSemanal({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <div className="w-full [--col-hora:44px] md:[--col-hora:80px]">
+          {/*
+            No mobile a grade vai até a borda direita da tela: o recuo de 8px fica
+            só à esquerda (alinhado à coluna de horários) e some em md, onde a
+            tela já tem o p-8 do <main>.
+          */}
+          <div className="w-full pl-2 md:pl-0 [--col-hora:44px] md:[--col-hora:80px]">
             {/* Cabeçalho: nomes dos barbeiros acima de cada coluna */}
             <div className="grid" style={{ gridTemplateColumns: templateColunas }}>
               <div className="border-b border-r border-border bg-card" />
-              {colunas.map(p => (
-                <div key={p.id} className="border-b border-r border-border bg-card px-2 py-2 text-center">
+              {colunas.map((p, ci) => (
+                <div
+                  key={p.id}
+                  className={`border-b border-border bg-card px-2 py-2 text-center ${ci < colunas.length - 1 ? 'border-r' : 'md:border-r'}`}
+                >
                   <span className="text-[11px] font-bold text-foreground truncate block">{p.nome}</span>
                 </div>
               ))}
@@ -198,7 +206,7 @@ export default function AgendaSemanal({
                 <div className="border-b border-r border-border text-right pr-2 py-1">
                   <span className="text-[10px] text-muted-foreground font-semibold">{fmtHora(min)}</span>
                 </div>
-                {colunas.map(p => {
+                {colunas.map((p, ci) => {
                   const agendamentosDoDia = agendamentos.filter(a =>
                     a.profissional_id === p.id
                     && a.inicio_em.split('T')[0] === dataAtual
@@ -221,7 +229,7 @@ export default function AgendaSemanal({
                   return (
                     <div
                       key={p.id}
-                      className={`relative border-r border-border min-h-[15px] transition ${cobrindo
+                      className={`relative border-border min-h-[15px] transition ${ci < colunas.length - 1 ? 'border-r' : 'md:border-r'} ${cobrindo
                         ? `border-l-4 cursor-pointer ${cor} ${ehUltimo ? 'border-b border-border' : ''}`
                         : 'border-b border-border hover:bg-accent/40 cursor-pointer'}`}
                       onClick={() => cobrindo ? onAgendamentoClick(cobrindo) : onSlotClickWrapped(min)}
