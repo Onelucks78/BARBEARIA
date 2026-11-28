@@ -16,7 +16,7 @@ Express no servidor, Supabase como banco/autenticação e Stripe para assinatura
 | Autenticação | Supabase Auth (JWT) |
 | Pagamento | Stripe (checkout, portal, webhook assinado) |
 | Validação | Zod no servidor (`server/shared/schemas.ts`) |
-| Testes | Vitest (`lib/telefone.test.ts`) |
+| Testes | Vitest (`src/lib/telefone.test.ts` e `server/repositories/*.test.ts`) |
 | Linguagem | TypeScript |
 
 ## Comandos reais
@@ -72,7 +72,7 @@ Todos vêm de `package.json`. Não invente comando nem altere o significado dele
 | `server/services/` | regra compartilhada: slots e planos |
 | `server/data/` | infraestrutura: `json-store`, tempo, cliente Supabase e seed |
 | `server/shared/` | transversal: auth, schemas, validação, Supabase e Stripe |
-| `src/lib/`, `components/ui/` | sessão/cliente Supabase e componentes base (alias `@/`) |
+| `src/lib/`, `src/components/ui/` | sessão/cliente Supabase, helpers e componentes base (alias `@/` resolve para `src/`) |
 
 Dependência permitida no backend: `modules` pode importar `repositories`,
 `services`, `data` e `shared`; `repositories` pode importar `data` e `services`;
@@ -179,8 +179,9 @@ comandos; nunca calcula o valor final nem concede acesso.
 | UI | `npm run build` e conferência no navegador; build não homologa visual |
 | Dinheiro/auth | servidor em ambiente isolado; nunca produção |
 
-A suíte automatizada é pequena (`lib/telefone.test.ts`); `npm test` passando não
-cobre API, Stripe, agenda nem UI. Os `scripts/*.ts` de E2E são manuais e exigem
+A suíte automatizada cobre telefone, regras de `observacoes`, período do
+finanças e tenancy (42 testes em 6 arquivos); `npm test` passando **não** cobre
+API real, Stripe, agenda ou UI. Os `scripts/*.ts` de E2E são manuais e exigem
 servidor rodando.
 
 ## 9. Portão de encerramento
