@@ -100,7 +100,8 @@ export default function App() {
     try { pending = JSON.parse(pendingJson); } catch { return; }
     pendingBookedRef.current = true;
 
-    fetch('/api/agendamentos', {
+    // authedFetch: o servidor decide preço de plano pelo JWT, não pelo corpo.
+    authedFetch('/api/agendamentos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
