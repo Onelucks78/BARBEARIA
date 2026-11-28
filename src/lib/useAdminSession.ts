@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
-import { telefoneParaEmail, telefoneEValido } from '../../lib/telefone';
+import { telefoneParaEmail, telefoneEValido } from './telefone.ts';
 import type { Session, User } from '@supabase/supabase-js';
 
 export interface AdminSession {

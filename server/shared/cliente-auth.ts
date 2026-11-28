@@ -1,5 +1,5 @@
 import { serviceClient } from './supabase.ts';
-import { telefoneParaEmail } from '../../lib/telefone.ts';
+import { telefoneParaEmail } from '../../src/lib/telefone.ts';
 
 export interface LoginClienteCriado {
   authUserId: string;

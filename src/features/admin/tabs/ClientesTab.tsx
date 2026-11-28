@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea.tsx';
 import { Badge } from '@/components/ui/badge.tsx';
 import { PLAN_TIERS, planBadgeClass, planLabel } from '../plans.ts';
 import { getWhatsAppLink } from '../format.ts';
-import { emailEDeTelefone } from '../../../../lib/telefone.ts';
+import { emailEDeTelefone } from '@/lib/telefone.ts';
 import type { Cliente } from '../../../types.ts';
 import type { AssinanteVIP } from '../plans.ts';
 import type { ClientesFormState, LinkPagamento } from '../hooks/useClientesData.ts';

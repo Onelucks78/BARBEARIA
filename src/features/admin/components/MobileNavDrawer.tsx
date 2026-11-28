@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, TrendingUp, Users, Scissors, ShoppingBag, CreditCard, Sliders, X, Sparkles, LogOut } from 'lucide-react';
-import Logo from '@/src/components/Logo.tsx';
+import Logo from '@/components/Logo.tsx';
 import type { AdminTab, PlanStats } from '../adminTypes.ts';
 
 interface MobileNavDrawerProps {

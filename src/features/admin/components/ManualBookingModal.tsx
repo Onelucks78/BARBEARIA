@@ -3,7 +3,7 @@ import { X, Calendar, User, Phone, CheckCircle, ChevronLeft, ChevronRight, Clock
 import { Servico, Profissional } from '../../../types.ts';
 import { authedFetch } from '../../../lib/supabase.ts';
 import { getLocalDateString } from '../../../lib/data-local.ts';
-import { telefoneParaEmail } from '../../../../lib/telefone.ts';
+import { telefoneParaEmail } from '@/lib/telefone.ts';
 
 interface ManualBookingModalProps {
   isOpen: boolean;
