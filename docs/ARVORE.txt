@@ -164,6 +164,7 @@ Detalhesbarbearia/
 │   │   │   ├── adminTypes.ts
 │   │   │   ├── api.ts
 │   │   │   ├── format.ts
+│   │   │   ├── nav.parity.test.ts
 │   │   │   ├── plans.ts
 │   │   │   └── README.md
 │   │   ├── auth/

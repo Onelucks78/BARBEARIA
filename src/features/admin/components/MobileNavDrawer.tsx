@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, TrendingUp, Users, Scissors, ShoppingBag, CreditCard, Sliders, X, Sparkles, LogOut } from 'lucide-react';
+import { Calendar, TrendingUp, Users, Scissors, ShoppingBag, CreditCard, Sliders, X, Sparkles, LogOut, Repeat } from 'lucide-react';
 import Logo from '@/components/Logo.tsx';
 import type { AdminTab, PlanStats } from '../adminTypes.ts';
 
@@ -116,6 +116,17 @@ export default function MobileNavDrawer({
                     }`}
                   >
                     <ShoppingBag className="w-4 h-4" /> Produtos CRUD
+                  </button>
+
+                  <button
+                    onClick={() => { setActiveTab('planos'); setIsMobileMenuOpen(false); }}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-sm text-xs font-semibold flex items-center gap-2.5 transition uppercase tracking-wider cursor-pointer ${
+                      activeTab === 'planos'
+                        ? 'bg-primary text-primary-foreground shadow-lg font-bold'
+                        : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                    }`}
+                  >
+                    <Repeat className="w-4 h-4" /> Configurar Planos
                   </button>
 
                   <button
