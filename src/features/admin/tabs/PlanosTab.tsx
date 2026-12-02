@@ -83,47 +83,36 @@ export default function PlanosTab({ assinantesVIP, assinantesPorPlano, assinante
                     <p className="text-xs text-muted-foreground uppercase tracking-wider">Nenhum cliente assinou um plano ainda.</p>
                   </div>
                 ) : (
-                  <div className="overflow-x-auto rounded-sm border border-border bg-card">
-                    <table className="w-full text-left text-xs border-collapse">
-                      <thead>
-                        <tr className="bg-background border-b border-border text-muted-foreground font-semibold text-xs uppercase tracking-wider">
-                          <th className="p-3">Cliente</th>
-                          <th className="p-3">Plano</th>
-                          <th className="p-3">Telefone</th>
-                          <th className="p-3">Cartão</th>
-                          <th className="p-3">Renova em</th>
-                          <th className="p-3 text-right">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {assinantesVIP.map(({ cliente, subscription, renovado }) => (
-                          <tr key={cliente.id} className="border-b border-border last:border-b-0">
-                            <td className="p-3 font-semibold text-foreground">{cliente.nome}</td>
-                            <td className="p-3">
-                              <span className={`px-2 py-0.5 rounded-sm text-xs font-bold uppercase tracking-wider border ${planBadgeClass(subscription.plan || '')}`}>
-                                {planLabel(subscription.plan || '')}
-                              </span>
-                            </td>
-                            <td className="p-3 text-muted-foreground">{cliente.telefone}</td>
-                            <td className="p-3 text-muted-foreground">
-                              {subscription.card_brand ? `${subscription.card_brand} •••• ${subscription.card_last4}` : '—'}
-                            </td>
-                            <td className="p-3 text-muted-foreground">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    {assinantesVIP.map(({ cliente, subscription, renovado }) => (
+                      <div key={cliente.id} className="p-4 bg-card border border-border rounded-sm space-y-3">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0 space-y-1">
+                            <p className="text-sm font-semibold text-foreground break-words">{cliente.nome}</p>
+                            <p className="text-xs text-muted-foreground break-words">{cliente.telefone}</p>
+                          </div>
+                          <span className={`shrink-0 px-2 py-0.5 rounded-sm text-xs font-bold uppercase tracking-wider border ${planBadgeClass(subscription.plan || '')}`}>
+                            {planLabel(subscription.plan || '')}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-2 border-t border-border">
+                          <span className="text-xs text-muted-foreground">
+                            Renova em{' '}
+                            <span className="text-foreground font-semibold tabular-nums">
                               {new Date(subscription.renews_at).toLocaleDateString('pt-BR')}
-                            </td>
-                            <td className="p-3 text-right">
-                              <span className={`px-2 py-0.5 rounded-sm text-xs font-bold uppercase tracking-wider border ${
-                                renovado
-                                  ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/40'
-                                  : 'bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/40'
-                              }`}>
-                                {renovado ? 'Renovado' : 'Não Renovado'}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                            </span>
+                          </span>
+                          <span className={`shrink-0 px-2 py-0.5 rounded-sm text-xs font-bold uppercase tracking-wider border ${
+                            renovado
+                              ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/40'
+                              : 'bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/40'
+                          }`}>
+                            {renovado ? 'Renovado' : 'Não Renovado'}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
